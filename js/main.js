@@ -19,10 +19,10 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
       const registration = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
-      log('Service Worker registered.', 'sys');
+      log(t('Service Worker registered.'), 'sys');
       const markReady = () => {
         const active = registration.active || registration.waiting;
-        if (active) log('Offline cache is ready for the current application revision.', 'ok');
+        if (active) log(t('Offline cache is ready for the current application revision.'), 'ok');
       };
       if (registration.active) markReady();
       if (registration.waiting && navigator.serviceWorker.controller) {
@@ -71,7 +71,7 @@ if (langTrigger && langMenu) {
   });
 }
 
-document.querySelectorAll('.lang-btn[hreflang]').forEach((link) => {
+document.querySelectorAll('a[hreflang]').forEach((link) => {
   link.addEventListener('click', () => {
     const lang = link.getAttribute('hreflang');
     if (lang === 'en' || lang === 'uk' || lang === 'pl' || lang === 'ru' || lang === 'ko') {

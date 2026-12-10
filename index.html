@@ -48,15 +48,29 @@
       var localePattern = /\/(?:uk|pl|ru|ko)(?:\/|$)/;
       if (activeLang === 'en' && localePattern.test(location.pathname)) return;
       var supported = ['en', 'uk', 'pl', 'ru', 'ko'];
-      var saved = localStorage.getItem('ogcruncher_lang');
-      if (!supported.includes(saved)) {
-        var hubLang = localStorage.getItem('preferred_lang');
-        saved = supported.includes(hubLang) ? hubLang : null;
+      var params = new URLSearchParams(location.search);
+      var rawQueryLang = params.get('lang');
+      var queryLang = rawQueryLang ? rawQueryLang.trim().toLowerCase().split(/[-_]/)[0] : '';
+      var hasValidQueryLang = supported.includes(queryLang);
+      if (hasValidQueryLang) {
+        try { localStorage.setItem('ogcruncher_lang', queryLang); } catch (_) {}
+        params.delete('lang');
       }
-      var target = null;
-      if (saved && saved !== activeLang) {
+      var searchStr = params.toString();
+      var cleanSearch = searchStr ? ('?' + searchStr) : '';
+      var saved = null;
+      try {
+        saved = localStorage.getItem('ogcruncher_lang');
+        if (!supported.includes(saved)) {
+          var hubLang = localStorage.getItem('preferred_lang');
+          saved = supported.includes(hubLang) ? hubLang : null;
+        }
+      } catch (_) {}
+      var target = hasValidQueryLang ? queryLang : null;
+      if (!target && saved && saved !== activeLang) {
         target = saved;
       } else if (
+        !target &&
         !saved &&
         activeLang === 'en' &&
         !navigator.webdriver &&
@@ -75,12 +89,16 @@
       }
       if (target && target !== activeLang) {
         var currentPath = location.pathname;
-        var rootPath = currentPath.replace(/index\.html$/, '').replace(/(?:uk|pl|ru|ko)(?:\/|$)/, '');
+        var rootPath = currentPath.replace(/index\.html$/, '').replace(/\/(?:uk|pl|ru|ko)\/?$/, '/');
         if (rootPath.slice(-1) !== '/') rootPath += '/';
         var nextPath = rootPath + (target === 'en' ? '' : (target + '/'));
         if (nextPath !== currentPath) {
-          window.location.replace(nextPath + location.search + location.hash);
+          window.location.replace(nextPath + cleanSearch + location.hash);
+          return;
         }
+      }
+      if (hasValidQueryLang && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', location.pathname + cleanSearch + location.hash);
       }
     } catch (e) {}
   })();
