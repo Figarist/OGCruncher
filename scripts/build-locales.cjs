@@ -78,7 +78,7 @@ function assertLocalizedPage(lang, html, englishHtml, allowEnglishIn) {
 
 function buildLocale(lang) {
   const { meta, jsonLd, pairs } = require(`./locales/${lang}.cjs`);
-  let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 
   html = replaceRequired(html, '<html lang="en">', `<html lang="${meta.lang}">`, 'html lang');
   html = setMeta(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(meta.title)}</title>`, 'title');
@@ -107,7 +107,7 @@ function buildLocale(lang) {
     html = replaceRequired(html, from, typeof to === 'string' && from instanceof RegExp ? () => to : to, `${lang} pair #${index + 1}`);
   });
 
-  const englishHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const englishHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
   const localeCard = (html.match(/<aside class="seo-locale-card"[\s\S]*?<\/aside>/) || [''])[0];
   const langDropdown = (html.match(/<div class="lang-dropdown[\s\S]*?<\/div>\s*<\/div>/) || [''])[0];
   assertLocalizedPage(lang, html, englishHtml, [localeCard, langDropdown]);
@@ -121,7 +121,7 @@ for (const lang of LOCALES) {
   const out = path.join(root, lang, 'index.html');
   const html = buildLocale(lang);
   if (check) {
-    const current = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+    const current = fs.existsSync(out) ? fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n') : '';
     if (current !== html) {
       stale++;
       console.error(`${lang}/index.html is stale: run node scripts/build-locales.cjs`);

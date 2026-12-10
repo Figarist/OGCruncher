@@ -142,6 +142,8 @@ const PL = {
   'Demo track loaded successfully.': 'Przykład został wczytany.',
   '{added} file(s) added. Queue: {total} total.': 'Dodano plików: {added}. Razem w kolejce: {total}.',
   'Offline cache is unavailable; the audio workflow still runs online.': 'Pamięć offline jest niedostępna, ale aplikacja działa normalnie online.',
+  'Service Worker registered.': 'Service Worker zarejestrowany.',
+  'Offline cache is ready for the current application revision.': 'Pamięć offline jest gotowa dla bieżącej wersji aplikacji.',
 
   // Service worker update notice
   'A new version is ready. Reload is safe now; no queued files or generated results were detected.':
@@ -282,6 +284,8 @@ const RU = {
   'Demo track loaded successfully.': 'Пример успешно загружен.',
   '{added} file(s) added. Queue: {total} total.': 'Добавлено файлов: {added}. Всего в очереди: {total}.',
   'Offline cache is unavailable; the audio workflow still runs online.': 'Офлайн-кэш недоступен, но приложение работает онлайн.',
+  'Service Worker registered.': 'Service Worker зарегистрирован.',
+  'Offline cache is ready for the current application revision.': 'Офлайн-кэш готов для текущей версии приложения.',
 
   // Service worker update notice
   'A new version is ready. Reload is safe now; no queued files or generated results were detected.':
@@ -422,6 +426,8 @@ const UK = {
   'Demo track loaded successfully.': 'Приклад завантажено.',
   '{added} file(s) added. Queue: {total} total.': 'Додано файлів: {added}. У черзі всього: {total}.',
   'Offline cache is unavailable; the audio workflow still runs online.': 'Офлайн-кеш недоступний, але онлайн усе працює.',
+  'Service Worker registered.': 'Service Worker зареєстровано.',
+  'Offline cache is ready for the current application revision.': 'Офлайн-кеш готовий для поточної версії застосунку.',
 
   // Service worker update notice
   'A new version is ready. Reload is safe now; no queued files or generated results were detected.':
@@ -562,6 +568,8 @@ const KO = {
   'Demo track loaded successfully.': '데모 트랙을 성공적으로 불러왔습니다.',
   '{added} file(s) added. Queue: {total} total.': '{added}개 파일 추가됨. 대기열 총 {total}개.',
   'Offline cache is unavailable; the audio workflow still runs online.': '오프라인 캐시를 사용할 수 없지만 온라인으로 정상 작동합니다.',
+  'Service Worker registered.': 'Service Worker가 등록되었습니다.',
+  'Offline cache is ready for the current application revision.': '현재 앱 버전의 오프라인 캐시가 준비되었습니다.',
 
   // Service worker update notice
   'A new version is ready. Reload is safe now; no queued files or generated results were detected.':
