@@ -83,7 +83,7 @@ const jsonLd = {
         '@type': 'Person',
         '@id': 'https://sivochka.com#person',
         name: 'Ihor Sivochka',
-        alternateName: ['Ihor Sivochka', 'Sivochka Ihor', 'Ігор Сівочка', 'Figarist'],
+        alternateName: ['Ігор Сівочка', 'Sivochka Ihor', 'Ігор Глібович Сівочка', 'Игорь Сивочка', 'Figarist'],
         url: 'https://sivochka.com/',
         sameAs: ['https://sivochka.com/', 'https://github.com/Figarist/OGCruncher'],
       },
