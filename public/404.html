@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · OGCruncher</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#12141c">
+  <!-- GitHub Pages serves this file for any missing URL under /OGCruncher/, at that URL,
+       so every link here uses an absolute path. Self-contained: no external CSS. -->
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+           padding: 24px; background: #12141c; color: #eef1f7; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 560px; width: 100%; text-align: center; }
+    .nf-code { font-size: 64px; font-weight: 800; letter-spacing: 2px; color: #7c8aa5; margin: 0; }
+    h1 { font-size: 26px; margin: 8px 0; }
+    p { color: #b6bfd0; line-height: 1.5; margin: 0 0 22px; }
+    .nf-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px;
+              background: #3ddc84; color: #0b1a10; font-weight: 700; text-decoration: none; }
+    .nf-cta:focus-visible, .nf-langs a:focus-visible { outline: 3px solid #00d2ff; outline-offset: 3px; }
+    .nf-langs { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .nf-langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+                  border: 2px solid #2c3242; color: #eef1f7; text-decoration: none; font-size: 14px; }
+  </style>
+  <script>
+    // Count 404s in GoatCounter under "404/<missing path>" so broken incoming links show up in the dashboard.
+    window.goatcounter = { path: function (p) { return '404' + p; } };
+  </script>
+  <script data-goatcounter="/m/e" async src="/m/v1.js"></script>
+</head>
+<body>
+  <main>
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 id="nfTitle">Page not found</h1>
+    <p id="nfText">The link may be out of date. The tool itself is one click away.</p>
+    <a class="nf-cta" id="nfCta" href="/OGCruncher/" data-goatcounter-click="ogcruncher-404-home">Open OGCruncher</a>
+    <ul class="nf-langs" aria-label="Language">
+      <li><a href="/OGCruncher/uk/" hreflang="uk" lang="uk">Українська</a></li>
+      <li><a href="/OGCruncher/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/OGCruncher/pl/" hreflang="pl" lang="pl">Polski</a></li>
+      <li><a href="/OGCruncher/ru/" hreflang="ru" lang="ru">Русский</a></li>
+      <li><a href="/OGCruncher/ko/" hreflang="ko" lang="ko">한국어</a></li>
+    </ul>
+  </main>
+  <script>
+  (function () {
+    // Language: locale segment or ?lang= in the missing URL, then saved app language, then browser.
+    var copy = {"uk": ["Такої сторінки немає", "Можливо, посилання застаріло. Сам інструмент — за один клік.", "Відкрити OGCruncher", "/OGCruncher/uk/"], "en": ["Page not found", "The link may be out of date. The tool itself is one click away.", "Open OGCruncher", "/OGCruncher/"], "pl": ["Nie ma takiej strony", "Link mógł się zdezaktualizować. Samo narzędzie jest o jedno kliknięcie stąd.", "Otwórz OGCruncher", "/OGCruncher/pl/"], "ru": ["Такой страницы нет", "Возможно, ссылка устарела. Сам инструмент — в один клик.", "Открыть OGCruncher", "/OGCruncher/ru/"], "ko": ["페이지를 찾을 수 없습니다", "링크가 오래되었을 수 있습니다. 도구는 한 번의 클릭으로 열 수 있습니다.", "OGCruncher 열기", "/OGCruncher/ko/"]};
+    var m = location.pathname.match(/^\/OGCruncher\/(en|uk|pl|ru|ko)(\/|$)/) || location.search.match(/[?&]lang=(en|uk|pl|ru|ko)\b/);
+    var lang = m ? m[1] : null;
+    var keys = ["ogcruncher_lang", "preferred_lang"];
+    for (var i = 0; !lang && i < keys.length; i++) { try { lang = localStorage.getItem(keys[i]); } catch (e) { /* storage blocked */ } }
+    if (!lang) { lang = String(navigator.language || '').toLowerCase().split('-')[0]; }
+    if (!Object.prototype.hasOwnProperty.call(copy, lang)) return;
+    var c = copy[lang];
+    document.documentElement.lang = lang;
+    document.title = '404 · ' + c[0];
+    document.getElementById('nfTitle').textContent = c[0];
+    document.getElementById('nfText').textContent = c[1];
+    var cta = document.getElementById('nfCta');
+    cta.textContent = c[2];
+    cta.setAttribute('href', c[3]);
+  })();
+  </script>
+</body>
+</html>
