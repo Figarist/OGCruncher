@@ -52,6 +52,7 @@
       var supported = ['en', 'uk', 'pl', 'ru', 'ko'];
       var params = new URLSearchParams(location.search);
       var rawQueryLang = params.get('lang');
+      if (localePattern.test(location.pathname) && !rawQueryLang) return;
       var queryLang = rawQueryLang ? rawQueryLang.trim().toLowerCase().split(/[-_]/)[0] : '';
       var hasValidQueryLang = supported.includes(queryLang);
       if (hasValidQueryLang) {
